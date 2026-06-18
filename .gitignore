@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+api/api
+api/coverage.out
+web/dist
+web/tsconfig.tsbuildinfo
+
+# Playwright MCP scratch output
+.playwright-mcp/
+
+# MkDocs build output
+site/

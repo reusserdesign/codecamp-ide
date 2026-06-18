@@ -1,0 +1,40 @@
+# Full stack: `docker compose up --build` builds the single app image (Go binary
+# serving the embedded web app + /api) and runs it against Postgres. The app
+# self-migrates and seeds the embedded sample course on first boot, then serves
+# on http://localhost:8080.
+#
+# For local web development instead, run only the DB here (`docker compose up -d
+# db`) and run the API + Vite dev server on the host — see the README.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: codecamp
+      POSTGRES_PASSWORD: codecamp
+      POSTGRES_DB: codecamp
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codecamp -d codecamp"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://codecamp:codecamp@db:5432/codecamp?sslmode=disable
+      # First instructor account(s). Override: `ADMIN_EMAILS=me@x.com docker compose up`.
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-you@example.com}
+    ports:
+      - "8080:8080"
+
+volumes:
+  db-data:

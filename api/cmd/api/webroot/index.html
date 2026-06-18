@@ -1,0 +1,16 @@
+<!doctype html>
+<!--
+  Placeholder so go:embed has something to compile against. In production the
+  Dockerfile replaces this directory with the built web app (web/dist). In local
+  dev the Vite server (:5173) serves the real UI and proxies /api here, so this
+  file is only ever seen if you hit the API port directly without a build.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Code Camp IDE</title>
+  </head>
+  <body>
+    <p>Code Camp IDE API is running. The web UI is served by Vite in dev (:5173).</p>
+  </body>
+</html>

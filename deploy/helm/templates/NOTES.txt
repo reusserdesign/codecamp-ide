@@ -1,0 +1,22 @@
+codecamp-ide is deployed.
+
+{{- if .Values.migrations.hookJob }}
+
+A pre-install/pre-upgrade Job ran migrations and seeded {{ if .Values.course.gitRepo }}your course ({{ .Values.course.gitRepo }}){{ else }}the embedded sample course{{ end }}.
+{{- end }}
+
+{{- if .Values.ingress.enabled }}
+
+Reachable at:
+{{- range .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}
+{{- end }}
+{{- else }}
+
+No ingress is enabled. Port-forward to try it locally:
+
+  kubectl port-forward svc/{{ include "codecamp-ide.fullname" . }} 8080:{{ .Values.service.port }}
+  open http://localhost:8080
+{{- end }}
+
+Sign in with an address from adminEmails ({{ .Values.adminEmails }}) for the instructor view.

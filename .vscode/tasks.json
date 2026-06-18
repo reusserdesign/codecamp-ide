@@ -1,0 +1,65 @@
+{
+  // Dev tasks for the Code Camp IDE. Run "Dev: all" to bring up DB + API + Web
+  // together, or run any single task on its own. The API expects Postgres on
+  // :5432 (the "DB" task) and listens on :8080; Vite serves the web on :5173
+  // and proxies /api to :8080.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DB",
+      "detail": "Postgres via docker compose (foreground; Ctrl-C to stop)",
+      "type": "shell",
+      "command": "docker compose up",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "dev",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "API",
+      "detail": "Go API on :8080 (self-seeds lessons on a fresh DB)",
+      "type": "shell",
+      "command": "go run ./cmd/api",
+      "options": {
+        "cwd": "${workspaceFolder}/api",
+        "env": {
+          "DATABASE_URL": "postgres://codecamp:codecamp@localhost:5432/codecamp?sslmode=disable",
+          "ADMIN_EMAILS": "adrummond7@gmail.com"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "dev",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Web",
+      "detail": "Vite dev server on :5173 (proxies /api to :8080)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/web" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "dev",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Dev: all",
+      "detail": "Start DB, API, and Web together",
+      "dependsOn": ["DB", "API", "Web"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

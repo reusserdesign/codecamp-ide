@@ -1,0 +1,2 @@
+ALTER TABLE lessons DROP COLUMN IF EXISTS group_label;
+ALTER TABLE lessons DROP COLUMN IF EXISTS group_pos;

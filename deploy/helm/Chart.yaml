@@ -1,0 +1,9 @@
+apiVersion: v2
+name: codecamp-ide
+description: In-browser HTML/CSS/JS editor for teaching — single image, bring your own Postgres.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/reusserdesign/codecamp-ide
+sources:
+  - https://github.com/reusserdesign/codecamp-ide

@@ -1,0 +1,30 @@
+body {
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: #1a1a2e;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+.count {
+  font-size: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+#count {
+  font-weight: bold;
+  color: #5b5bd6;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  background: #5b5bd6;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}

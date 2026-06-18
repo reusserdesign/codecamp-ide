@@ -1,0 +1,61 @@
+{
+  "module": "sample",
+  "lessons": [
+    {
+      "slug": "starter-site-1",
+      "title": "Starter Site — 1. Header",
+      "day": 1,
+      "html": "site/index.html",
+      "css": "site/styles.css",
+      "variant": "sectioned",
+      "step": 1
+    },
+    {
+      "slug": "starter-site-2",
+      "title": "Starter Site — 2. Hero",
+      "day": 1,
+      "html": "site/index.html",
+      "css": "site/styles.css",
+      "variant": "sectioned",
+      "step": 2
+    },
+    {
+      "slug": "starter-site-3",
+      "title": "Starter Site — 3. Cards",
+      "day": 1,
+      "html": "site/index.html",
+      "css": "site/styles.css",
+      "variant": "sectioned",
+      "step": 3
+    },
+    {
+      "slug": "starter-site-4",
+      "title": "Starter Site — 4. Footer (complete)",
+      "day": 1,
+      "html": "site/index.html",
+      "css": "site/styles.css",
+      "variant": "sectioned",
+      "step": 4
+    },
+    {
+      "slug": "click-counter-broken",
+      "title": "Click Counter — Fix the Bug",
+      "day": 2,
+      "html": "fixit/index.html",
+      "css": "fixit/styles.css",
+      "js": "fixit/script.js",
+      "break": {
+        "find": "count += 1;",
+        "replace": "count -= 1; // BUG: clicking should ADD to the count"
+      }
+    },
+    {
+      "slug": "click-counter",
+      "title": "Click Counter — Finished",
+      "day": 2,
+      "html": "fixit/index.html",
+      "css": "fixit/styles.css",
+      "js": "fixit/script.js"
+    }
+  ]
+}

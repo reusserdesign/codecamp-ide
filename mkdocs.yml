@@ -1,0 +1,46 @@
+site_name: codecamp-ide
+site_description: In-browser HTML/CSS/JS editor for teaching — self-hosted.
+site_url: https://reusserdesign.github.io/codecamp-ide/
+repo_url: https://github.com/reusserdesign/codecamp-ide
+repo_name: reusserdesign/codecamp-ide
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Configuration: configuration.md
+  - Courses: courses.md
+  - Authentication: auth.md
+  - Deploy: deploy.md
+  - Security: security.md

@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme ramp. :root keeps the standard Tailwind `neutral` values, so dark mode
+   is pixel-identical to before. html.light inverts the ramp (950<->50, …) so
+   every bg-/text-/border-neutral utility flips to a coherent light theme. */
+:root {
+  --n50: 250 250 250;
+  --n100: 245 245 245;
+  --n200: 229 229 229;
+  --n300: 212 212 212;
+  --n400: 163 163 163;
+  --n500: 115 115 115;
+  --n600: 82 82 82;
+  --n700: 64 64 64;
+  --n800: 38 38 38;
+  --n900: 23 23 23;
+  --n950: 10 10 10;
+}
+html.light {
+  --n50: 10 10 10;
+  --n100: 23 23 23;
+  --n200: 38 38 38;
+  --n300: 64 64 64;
+  --n400: 82 82 82;
+  --n500: 115 115 115;
+  --n600: 163 163 163;
+  --n700: 212 212 212;
+  --n800: 229 229 229;
+  --n900: 245 245 245;
+  --n950: 250 250 250;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-neutral-950 text-neutral-100; font-family: ui-sans-serif, system-ui, sans-serif; }
+
+/* While the split gutter is being dragged, prevent the preview iframe from
+   capturing mousemove events so the drag stays smooth across the divider. */
+body.cc-dragging iframe { pointer-events: none; }
+body.cc-dragging { user-select: none; }

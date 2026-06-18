@@ -1,0 +1,10 @@
+**/node_modules
+web/dist
+api/cmd/api/webroot/*
+!api/cmd/api/webroot/index.html
+**/.DS_Store
+docs
+deploy
+.github
+*.md
+.git

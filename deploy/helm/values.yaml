@@ -1,0 +1,84 @@
+# Default values for codecamp-ide.
+# This chart deploys the app only — bring your own Postgres (see database below).
+
+replicaCount: 2
+
+image:
+  repository: ghcr.io/reusserdesign/codecamp-ide
+  # Defaults to the chart's appVersion when empty.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# Comma-separated instructor emails, promoted to the instructor role at startup.
+adminEmails: ""
+
+# Session token lifetime (Go duration).
+sessionTTL: ""
+
+# Database connection. Provide a DSN inline (stored in a chart-managed Secret) OR
+# reference a key in a Secret you already manage. existingSecret wins if set.
+database:
+  url: ""
+  existingSecret: ""
+  existingSecretKey: DATABASE_URL
+
+# Migrate + seed via a pre-install/pre-upgrade Helm hook Job. Recommended: it runs
+# once before the pods roll, so replicas never race to migrate on boot.
+migrations:
+  hookJob: true
+
+# Optional single sign-on. When enabled, the client secret must come from a
+# Secret (inline value is stored in the chart-managed Secret, or reference an
+# existing one). See the project README for the full OIDC env reference.
+oidc:
+  enabled: false
+  providerName: SSO
+  clientId: ""
+  clientSecret: ""
+  existingSecret: ""
+  existingSecretKey: OIDC_CLIENT_SECRET
+  redirectUri: ""
+  discoveryUrl: ""
+  scopes: ""
+  allowedHosts: ""
+  allowUnverifiedEmail: false
+
+# Bring your own course. When gitRepo is set, an initContainer clones it into an
+# emptyDir and the seeder reads catalog.json from there (SEED_SOURCE_DIR).
+# Leave gitRepo empty to seed the image's embedded sample course.
+course:
+  gitRepo: ""
+  gitRef: ""
+  # Subdirectory within the repo that contains catalog.json (empty = repo root).
+  subPath: ""
+  gitImage: alpine/git:latest
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts: []
+    # - host: codecamp.example.com
+    #   paths:
+    #     - path: /
+    #       pathType: Prefix
+  tls: []
+    # - secretName: codecamp-tls
+    #   hosts:
+    #     - codecamp.example.com
+
+resources: {}
+podAnnotations: {}
+podSecurityContext: {}
+securityContext: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
