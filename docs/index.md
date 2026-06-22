@@ -3,6 +3,15 @@
 In-browser HTML/CSS/JS editor for teaching beginners — the kind of tool you'd run
 for a code camp. Self-hosted, single image, bring your own lessons.
 
+## Demo
+
+<video controls autoplay loop muted playsinline width="100%" style="max-width:960px;border-radius:8px;box-shadow:0 2px 16px rgba(0,0,0,.25)">
+  <source src="assets/demo.webm" type="video/webm" />
+  Your browser can't play embedded video — <a href="assets/demo.webm">download the demo clip</a>.
+</video>
+
+*Sign in, edit `index.html`, hit ▶ Run, and the sandboxed preview updates instantly.*
+
 ## What it is
 
 - A live editor (CodeMirror) with an instant sandboxed preview, lesson picker,
